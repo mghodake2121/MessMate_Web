@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel - MessMate</title>
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+    <header class="navbar">
+
+        <a href="/" class="logo">🍽 MessMate Admin</a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard.html">Dashboard</a>
+            <button id="logoutButton">Logout</button>
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <p id="accessMessage">Verifying admin access...</p>
+
+        <div id="adminContent" hidden>
+
+            <h1>Mess Menu Management</h1>
+
+            <p class="subtitle">
+                Welcome, <span id="adminName"></span>
+            </p>
+
+            <!-- Dashboard statistics -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <p>Total Menus</p>
+                    <h2 id="totalMenus">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Today's Meals</p>
+                    <h2 id="todayMenus">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Meal Types</p>
+                    <h2 id="mealTypes">0</h2>
+                </div>
+
+            </section>
+
+            <!-- Add and Update Menu -->
+
+            <section class="panel">
+
+                <h2 id="formTitle">Add New Menu</h2>
+
+                <form id="menuForm">
+
+                    <input type="hidden" id="menuId">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="date">Menu Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div>
+                            <label for="mealType">Meal Type</label>
+
+                            <select id="mealType" required>
+
+                                <option value="">Select Meal</option>
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Snacks">Snacks</option>
+                                <option value="Dinner">Dinner</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <label for="foodItems">Food Items</label>
+
+                    <textarea id="foodItems"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="Enter food items"
+                        required></textarea>
+
+                    <label for="description">Description</label>
+
+                    <textarea id="description"
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="Enter menu description"></textarea>
+
+                    <label for="price">Meal Price (₹)</label>
+
+                    <input type="number"
+                        id="price"
+                        min="1"
+                        step="0.01"
+                        placeholder="Enter meal price"
+                        required>
+
+                    <div class="button-group">
+
+                        <button type="submit" id="saveButton">
+                            Add Menu
+                        </button>
+
+                        <button type="button"
+                            id="resetButton"
+                            class="secondary">
+                            Reset
+                        </button>
+
+                    </div>
+
+                    <p id="formMessage" role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Read and Search Menus -->
+
+            <section class="panel">
+
+                <h2>Manage Menus</h2>
+
+                <div class="filters">
+
+                    <input type="search"
+                        id="searchInput"
+                        placeholder="Search food items..."
+                        aria-label="Search menus">
+
+                    <select id="filterMeal"
+                        aria-label="Filter meal type">
+
+                        <option value="">All Meals</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Dinner">Dinner</option>
+
+                    </select>
+
+                    <input type="date"
+                        id="filterDate"
+                        aria-label="Filter date">
+
+                    <button id="searchButton">Search</button>
+
+                    <button id="clearFilters" class="secondary">
+                        Clear Filters
+                    </button>
+
+                    <button id="refreshButton" class="secondary">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <p id="resultCount"></p>
+                <p id="tableMessage" role="status"></p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Day</th>
+                                <th>Meal Type</th>
+                                <th>Food Items</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="menuTableBody"></tbody>
+
+                    </table>
+<section id="feedbackSection" hidden
+    style="background:white; padding:25px;
+    margin-top:25px; border-radius:10px;">
+
+    <h2>Student Food Feedback</h2>
+
+    <h3 id="feedbackMealTitle"></h3>
+
+    <p id="averageRating"></p>
+
+    <p id="feedbackCount"></p>
+
+    <p id="adminFeedbackMessage" role="status"></p>
+
+    <div id="feedbackList"></div>
+
+    <button type="button" id="closeFeedback">
+        Close Feedback
+    </button>
+
+</section>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        MessMate | Admin Management System
+    </footer>
+
+    <script type="module" src="/js/admin.js"></script>
+
+</body>
+</html>

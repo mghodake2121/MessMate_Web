@@ -1,0 +1,361 @@
+<!-- MESSMATE_SECTION public/dashboard.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - MessMate</title>
+
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <a href="/" class="brand">🍽 MessMate</a>
+
+        <h2>Student Dashboard</h2>
+
+        <p class="subtitle">
+            Manage your daily mess activities
+        </p>
+
+        <div class="profile-details"
+            id="profileDetails" hidden>
+
+            <h3>
+                Welcome, <span id="studentName"></span>!
+            </h3>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="studentEmail"></span>
+            </p>
+
+            <p>
+                <strong>Roll Number:</strong>
+                <span id="studentRoll"></span>
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                <span id="studentRole"></span>
+            </p>
+
+            <hr>
+
+            <h3>Mess Services</h3>
+
+            <p>
+                Check your weekly meals, food items
+                and meal prices.
+            </p>
+
+            <a href="/weekly-menu.html"
+                class="dashboard-link">
+
+                📅 View Weekly Menu
+
+            </a>
+
+        </div>
+
+        <button id="logoutButton">Logout</button>
+
+        <p id="message" role="status"></p>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <script type="module" src="/js/auth.js"></script>
+
+</body>
+</html>
+
+<!-- MESSMATE_SECTION public/weekly-menu.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weekly Menu - MessMate</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="/" class="logo">🍽 MessMate</a>
+
+            <div class="menu-nav">
+                <a href="/">Home</a>
+                <a href="/dashboard.html">My Profile</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="menu-container">
+
+        <h1>Weekly Mess Menu</h1>
+
+        <p class="menu-subtitle">
+            Explore your daily meals and meal prices.
+        </p>
+
+        <!-- Week Navigation -->
+
+        <div class="week-navigation">
+
+            <button id="previousWeek" class="btn">
+                ← Previous Week
+            </button>
+
+            <h3 id="weekRange"></h3>
+
+            <button id="nextWeek" class="btn">
+                Next Week →
+            </button>
+
+        </div>
+
+        <button id="currentWeek" class="btn">
+            Current Week
+        </button>
+
+        <!-- Search and Filters -->
+
+        <div class="menu-filters">
+
+            <div>
+                <label for="searchInput">Search Food</label>
+
+                <input type="search" id="searchInput"
+                    placeholder="Search food items...">
+            </div>
+
+            <div>
+                <label for="mealFilter">Meal Type</label>
+
+                <select id="mealFilter">
+                    <option value="">All Meal Types</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Snacks">Snacks</option>
+                    <option value="Dinner">Dinner</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="dateFilter">Select Date</label>
+
+                <input type="date" id="dateFilter">
+            </div>
+
+            <button id="searchButton" class="btn">
+                Search
+            </button>
+
+            <button id="clearFilters" class="btn">
+                Clear Filters
+            </button>
+
+            <button id="refreshMenu" class="btn">
+                Refresh
+            </button>
+
+        </div>
+<div class="menu-filters">
+
+    <button id="downloadMenu" class="btn" disabled>
+        Download Weekly Menu
+    </button>
+
+    <div>
+        <label for="menuFile">Select Local Menu File</label>
+
+        <input type="file" id="menuFile"
+            accept=".json" disabled>
+    </div>
+
+    <button id="readMenuFile" class="btn" disabled>
+        Read File
+    </button>
+
+    <button id="clearMenuFile" class="btn" disabled>
+        Clear File
+    </button>
+
+</div>
+
+<p id="fileMessage" role="status"></p>
+
+<pre id="filePreview" hidden
+    style="background:white; padding:20px;
+    border-radius:10px; white-space:pre-wrap;
+    overflow-wrap:anywhere;"></pre>
+        <p id="resultCount"></p>
+
+        <p id="menuMessage" role="status"></p>
+
+        <!-- Dynamic Menu Cards -->
+
+        <div id="menuList" class="menu-grid"></div>
+
+        <a href="/" class="btn menu-back">
+            ← Back to Home
+        </a>
+
+    </main>
+
+    <footer>
+        <p>MessMate | Smart Mess Management System</p>
+    </footer>
+
+    <script type="module" src="/js/menu.js"></script>
+
+</body>
+</html>
+
+<!-- MESSMATE_SECTION public/menu-details.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meal Details - MessMate</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="/" class="logo">🍽 MessMate</a>
+
+            <div class="menu-nav">
+                <a href="/">Home</a>
+                <a href="/weekly-menu.html">Weekly Menu</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="menu-container">
+
+        <h1>Meal Details</h1>
+
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            /
+            <a href="/weekly-menu.html">Weekly Menu</a>
+            /
+            Meal Details
+        </div>
+
+        <p id="menuMessage" role="status"></p>
+
+        <article id="mealDetails"
+            class="meal-details-card" hidden>
+
+            <div class="meal-icon" id="mealIcon"></div>
+
+            <h2 id="detailMealType"></h2>
+
+            <p id="detailDate"></p>
+
+            <hr>
+
+            <h3>Food Items</h3>
+
+            <p id="detailFoodItems"></p>
+
+            <h3>Description</h3>
+
+            <p id="detailDescription"></p>
+
+            <h3>Meal Price</h3>
+
+            <p id="detailPrice" class="meal-price"></p>
+
+<hr>
+
+<h2>Rate Your Meal</h2>
+
+<p>Share your food experience with us.</p>
+
+<form id="feedbackForm">
+
+    <div class="feedback-field">
+
+        <label for="foodRating">Food Rating</label>
+
+        <select id="foodRating" required>
+
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="1">⭐ Poor</option>
+
+        </select>
+
+    </div>
+
+    <div class="feedback-field">
+
+        <label for="foodComment">Your Feedback</label>
+
+        <textarea id="foodComment"
+            rows="4"
+            maxlength="500"
+            placeholder="Write your food experience..."
+            required></textarea>
+
+    </div>
+
+    <button type="submit" id="submitFeedback"
+        class="btn">
+        Submit Feedback
+    </button>
+
+    <button type="reset" class="btn">
+        Clear
+    </button>
+
+    <p id="feedbackMessage" role="status"></p>
+
+</form>
+
+
+        </article>
+
+        <a href="/weekly-menu.html"
+            class="btn menu-back">
+            ← Back to Weekly Menu
+        </a>
+
+    </main>
+
+    <footer>
+        <p>MessMate | Smart Mess Management System</p>
+    </footer>
+
+    <script type="module" src="/js/menu.js"></script>
+
+</body>
+</html>
+

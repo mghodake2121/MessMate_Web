@@ -1,0 +1,467 @@
+<!-- MESSMATE_SECTION public/index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MessMate - Smart Mess Management</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script type="module" src="/js/script.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <a href="/" class="logo">🍽 MessMate</a>
+
+            <button id="navToggle" class="nav-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">☰</button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="/">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+
+                <!-- Guest Navigation -->
+
+                <a href="/login.html" id="loginLink">
+                    Login
+                </a>
+
+                <a href="/register.html" id="registerLink">
+                    Register
+                </a>
+
+                <!-- Student Navigation -->
+
+                <a href="/weekly-menu.html"
+                    id="weeklyMenuLink" hidden>
+                    Weekly Menu
+                </a>
+
+                <a href="/dashboard.html"
+                    id="profileLink" hidden>
+                    My Profile
+                </a>
+
+                <!-- Admin Navigation -->
+
+                <a href="/admin.html"
+                    id="adminPanelLink" hidden>
+                    Admin Panel
+                </a>
+
+                <!-- Common Logout -->
+
+                <button type="button"
+                    id="logoutButton"
+                    class="nav-logout" hidden>
+                    Logout
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="tagline">
+                    SMART MESS MANAGEMENT
+                </p>
+
+                <h2 id="greeting">
+                    Welcome to MessMate
+                </h2>
+
+                <h1>
+                    Good Food.<br>
+                    Better Student Life.
+                </h1>
+
+                <p>
+                    Explore daily food menus, share your feedback
+                    and manage your mess activities in one place.
+                </p>
+
+                <a href="#services" class="btn">
+                    Explore Services
+                </a>
+
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                🍛
+            </div>
+
+        </section>
+
+        <section class="meal-status">
+
+            <h2>Current Meal Timing</h2>
+
+            <p id="currentTime" hidden></p>
+
+            <h3 id="currentMeal"></h3>
+
+        </section>
+
+        <p id="homeMessage" role="status" hidden></p>
+
+        
+<section id="services" class="services">
+
+    <h2>Our Services</h2>
+
+    <div class="service-grid">
+
+        <article class="service-card">
+
+            <span>🍽️</span>
+            <h3>Weekly Menu</h3>
+
+            <p>
+                Explore breakfast, lunch,
+                snacks and dinner.
+            </p>
+
+            <a href="/login.html"
+                id="menuServiceLink"
+                class="btn service-btn">
+                View Menu
+            </a>
+
+        </article>
+
+        <article class="service-card">
+
+            <span>⭐</span>
+            <h3>Food Feedback</h3>
+
+            <p>
+                Share your experience and
+                rate food quality.
+            </p>
+
+            <a href="/login.html"
+                id="feedbackServiceLink"
+                class="btn service-btn">
+                Give Feedback
+            </a>
+
+        </article>
+
+        <article class="service-card"
+            id="downloadServiceCard">
+
+            <span>📂</span>
+            <h3>Menu Downloads</h3>
+
+            <p>
+                Download weekly menus
+                and read local menu files.
+            </p>
+
+            <a href="/login.html"
+                id="downloadServiceLink"
+                class="btn service-btn">
+                Menu Downloads
+            </a>
+
+        </article>
+
+        <article class="service-card"
+            id="accountServiceCard">
+
+            <span>👤</span>
+            <h3>Student Account</h3>
+
+            <p>
+                Manage your personal student account.
+            </p>
+
+            <a href="/login.html"
+                id="accountServiceLink"
+                class="btn service-btn">
+                My Account
+            </a>
+
+        </article>
+
+        <article class="service-card"
+            id="adminServiceCard">
+
+            <span>⚙️</span>
+            <h3>Admin Management</h3>
+
+            <p>
+                Manage menus and view student feedback.
+            </p>
+
+            <a href="/login.html?role=admin"
+                id="adminServiceLink"
+                class="btn service-btn">
+                Admin Login
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+        <section id="about" class="about">
+
+            <h2>About MessMate</h2>
+
+            <p>
+                MessMate is a smart web-based mess management
+                system designed to simplify daily mess activities
+                for students and administrators.
+            </p>
+
+        </section>
+
+        <section id="contact" class="contact">
+
+            <h2>Contact</h2>
+
+            <p>
+                For assistance, contact your mess administrator.
+            </p>
+
+        </section>
+
+    </main>
+<section class="weather-section">
+    <h2>🌤 Campus Weather</h2>
+
+    <p>Mumbai, Maharashtra</p>
+
+    <h3 id="weatherTemperature">-- °C</h3>
+
+    <p id="weatherHumidity">Humidity: --</p>
+
+    <p id="weatherWind">Wind Speed: --</p>
+
+    <button type="button" id="refreshWeather" class="btn">
+        Refresh Weather
+    </button>
+
+    <p id="weatherMessage" role="status"></p>
+
+    <small>
+        Weather data by
+        <a href="https://open-meteo.com/">Open-Meteo</a>
+    </small>
+</section>
+    <footer>
+
+        <p>
+            &copy; <span id="year"></span> MessMate |
+            Smart Mess Management System
+        </p>
+
+    </footer>
+
+</body>
+</html>
+
+<!-- MESSMATE_SECTION public/login.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MessMate</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <a href="/" class="brand">🍽 MessMate</a>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">Login to your MessMate account</p>
+
+        <form id="loginForm">
+
+            <label for="role">Login As</label>
+
+            <select id="role" required
+                style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+
+            </select>
+
+            <label for="email">Email Address</label>
+
+            <input type="email" id="email"
+                placeholder="Enter email address" required>
+
+            <label for="password">Password</label>
+
+            <input type="password" id="password"
+                placeholder="Enter password" required>
+
+            <div class="checkbox-group">
+
+                <input type="checkbox" id="showPassword">
+
+                <label for="showPassword">
+                    Show Password
+                </label>
+
+            </div>
+
+            <button type="submit">Login</button>
+
+            <button type="button" id="forgotPassword"
+                class="secondary-button">
+                Forgot Password?
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+        <p class="bottom-text">
+            Don't have an account?
+            <a href="/register.html">Register</a>
+        </p>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+
+    <script type="module" src="/js/auth.js"></script>
+
+</body>
+</html>
+
+<!-- MESSMATE_SECTION public/register.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - MessMate</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <a href="/" class="brand">🍽 MessMate</a>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join the smart mess management system
+        </p>
+
+        <form id="registerForm">
+
+            <label for="role">Register As</label>
+
+            <select id="role" required
+                style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px;">
+
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+
+            </select>
+
+            <label for="name">Full Name</label>
+
+            <input type="text" id="name"
+                placeholder="Enter full name"
+                maxlength="100" required>
+
+            <label for="email">Email Address</label>
+
+            <input type="email" id="email"
+                placeholder="Enter email address" required>
+
+            <div id="studentFields">
+
+                <label for="rollNumber">Roll Number</label>
+
+                <input type="text" id="rollNumber"
+                    placeholder="Enter roll number"
+                    maxlength="30" required>
+
+            </div>
+
+            <div id="adminFields" hidden>
+
+                <label for="adminCode">
+                    Secret Admin Registration Code
+                </label>
+
+                <input type="password" id="adminCode"
+                    placeholder="Enter secret admin code"
+                    disabled>
+
+            </div>
+
+            <label for="password">Password</label>
+
+            <input type="password" id="password"
+                placeholder="Minimum 8 characters"
+                minlength="8" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+
+            <input type="password" id="confirmPassword"
+                placeholder="Confirm password" required>
+
+            <div class="checkbox-group">
+
+                <input type="checkbox" id="showPassword">
+
+                <label for="showPassword">
+                    Show Password
+                </label>
+
+            </div>
+
+            <button type="submit">Register</button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="/login.html">Login</a>
+        </p>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+
+    <script type="module" src="/js/auth.js"></script>
+
+</body>
+</html>
+
